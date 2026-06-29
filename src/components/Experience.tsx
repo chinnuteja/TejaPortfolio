@@ -160,7 +160,11 @@ export default function Experience() {
                 </div>
 
                 {/* Card */}
-                <div className="group rounded-3xl bg-surface border border-stroke/70 p-8 md:p-10 lg:p-12 hover:-translate-y-1 transition-all duration-300 hover:bg-surface hover:border-[#89AACC]/40 hover:shadow-2xl hover:shadow-[#89AACC]/5 relative overflow-hidden">
+                <div className={`group rounded-3xl bg-surface border p-8 md:p-10 lg:p-12 hover:-translate-y-1 transition-all duration-300 hover:bg-surface relative overflow-hidden ${
+                  exp.type === 'hackathon' 
+                    ? 'border-yellow-500/30 hover:border-yellow-500/60 hover:shadow-[0_0_30px_rgba(234,179,8,0.1)]'
+                    : 'border-stroke/70 hover:border-[#89AACC]/40 hover:shadow-2xl hover:shadow-[#89AACC]/5'
+                }`}>
                   {/* Row 1: index + badges */}
                   <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
                     <span className="text-[10px] uppercase tracking-[0.28em] text-muted/45 tabular-nums">
@@ -171,6 +175,11 @@ export default function Experience() {
                         <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border border-stroke/60 bg-bg/60 accent-gradient-text font-medium">
                           <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse-dot" />
                           Now
+                        </span>
+                      )}
+                      {exp.type === 'hackathon' && (
+                        <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border border-yellow-500/40 bg-yellow-500/10 text-yellow-500 font-medium">
+                          🏆 Hackathon Win
                         </span>
                       )}
                       <span className="text-[10px] text-muted/70 bg-bg/60 border border-stroke/50 px-3 py-1 rounded-full tabular-nums">
@@ -199,9 +208,17 @@ export default function Experience() {
                   <div className="h-px bg-stroke/45 mb-5" />
 
                   {/* Row 4: Description */}
-                  <p className="text-sm md:text-[0.9375rem] text-muted/80 leading-[1.8] mb-6 max-w-2xl">
-                    {exp.description}
-                  </p>
+                  <div className="mb-6 max-w-2xl">
+                    <p className="text-sm md:text-[0.9375rem] text-muted/80 leading-[1.8]">
+                      {exp.description}
+                    </p>
+                    {exp.link && (
+                      <a href={exp.link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 text-sm text-text-primary hover:text-[#89AACC] transition-colors underline underline-offset-4 decoration-stroke/50 hover:decoration-[#89AACC]/50">
+                        {exp.link.label}
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      </a>
+                    )}
+                  </div>
 
                   {/* Row 5: Tech chips */}
                   <div className="flex flex-wrap gap-2">

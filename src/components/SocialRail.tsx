@@ -1,6 +1,7 @@
 import { socialLinks } from '../data';
 
 const items = [
+/*
   {
     key: 'resume',
     label: 'Resume',
@@ -12,6 +13,7 @@ const items = [
       </svg>
     ),
   },
+  */
   {
     key: 'github',
     label: 'GitHub',

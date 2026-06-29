@@ -107,11 +107,13 @@ export const projects: Project[] = [
 
 export interface Experience {
   id: string;
+  type?: 'job' | 'hackathon';
   role: string;
   company: string;
   location?: string;
   duration: string;
   description: string;
+  link?: { url: string; label: string };
   tech: string[];
   current?: boolean;
 }
@@ -125,6 +127,17 @@ export const experiences: Experience[] = [
     description: 'Building the core feed and search systems to help creators get discovered and connect for work. Focused on developing fast and reliable backend services for content discovery.',
     tech: ['Backend Development', 'Search Systems', 'System Design', 'APIs'],
     current: true,
+  },
+  {
+    id: 'consilium-hackathon',
+    type: 'hackathon',
+    role: '1st Place Winner ($)',
+    company: 'JackHacks 2026',
+    duration: '4 Days',
+    description: 'Built CONSILIUM solo—a medical AI evaluation system that benchmarks diagnostic reasoning against the DDXPlus dataset. Architected the evaluation pipeline, baseline comparisons, and failure analysis for complex medical cases.',
+    link: { url: 'https://devpost.com/software/consilium-mqu6w3', label: 'View on Devpost' },
+    tech: ['System Architecture', 'LLM Benchmarking', 'Evaluation Design', 'Failure Analysis'],
+    current: false,
   },
   {
     id: 'svata',
