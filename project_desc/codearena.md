@@ -1,0 +1,1 @@
+Desc: CodeArena is a full-stack coding platform featuring real-time code execution, live streaming verdicts, and multi-language support. It seamlessly handles complex code submissions and custom test cases in a secure, isolated cloud environment.

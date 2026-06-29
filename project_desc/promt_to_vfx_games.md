@@ -1,0 +1,3 @@
+Desc:Interactive Prompt-to-VFX Engine A real-time physics engine that transforms text prompts into interactive, high-fidelity visual simulations directly in the browser. By bridging computer vision with custom fluid dynamics, it allows users to weave fire, shape orbital nebulas, and blast plasma beams using only their bare hands—bringing AAA game-feel to the open web.
+
+url: https://motions-prompt-arcade.vercel.app/vfx

@@ -1,0 +1,487 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─── */
+:root {
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+
+  --c-bg: 0 0% 4%;
+  --c-surface: 0 0% 8%;
+  --c-text: 0 0% 96%;
+  --c-muted: 0 0% 65%; /* Lightened slightly for better readability */
+  --c-stroke: 0 0% 15%; /* Lightened slightly */
+  --c-accent: 0 0% 96%;
+}
+
+/* ─── Tailwind v4 Theme ─── */
+@theme {
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+
+  --color-bg: hsl(var(--c-bg));
+  --color-surface: hsl(var(--c-surface));
+  --color-text-primary: hsl(var(--c-text));
+  --color-muted: hsl(var(--c-muted));
+  --color-stroke: hsl(var(--c-stroke));
+  --color-accent: hsl(var(--c-accent));
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* ─── Base Styles ─── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: hsl(var(--c-bg));
+  color: hsl(var(--c-text));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: hsla(0, 0%, 100%, 0.15) !important;
+  color: inherit !important;
+}
+::-moz-selection {
+  background-color: hsla(0, 0%, 100%, 0.15) !important;
+  color: inherit !important;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--c-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--c-stroke));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--c-muted));
+}
+
+/* ─── Accent Gradient Utility ─── */
+.accent-gradient {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Custom Animations ─── */
+@keyframes scroll-down {
+  0% { transform: translateY(-100%); opacity: 0; }
+  30% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+@keyframes role-fade-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 1.5s ease-in-out infinite;
+}
+
+.animate-role-fade-in {
+  animation: role-fade-in 0.4s ease-out;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ─── Gradient Border Hover Ring ─── */
+.gradient-border-ring {
+  position: relative;
+}
+
+.gradient-border-ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.gradient-border-ring:hover::before {
+  opacity: 1;
+}
+
+/* ─── Halftone Overlay ─── */
+.halftone-overlay {
+  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* ─── Glass Effect ─── */
+.glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background-color: hsla(var(--c-surface), 0.7);
+}
+
+/* ─── Logo Gradient Ring ─── */
+.logo-ring {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+}
+
+.logo-btn:hover .logo-ring {
+  background: linear-gradient(270deg, #89AACC 0%, #4E85BF 100%);
+}
+
+/* ─── Section bridge gradients ─── */
+.section-bridge-top {
+  background: linear-gradient(to bottom, hsl(var(--c-bg)) 0%, transparent 100%);
+}
+
+.section-bridge-bottom {
+  background: linear-gradient(to top, hsl(var(--c-bg)) 0%, transparent 100%);
+}
+
+/* ─── Council transcript decode glyphs ─── */
+.decode-glyph {
+  font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+
+.transcript-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--c-stroke)) transparent;
+}
+
+.transcript-viewport::-webkit-scrollbar {
+  width: 4px;
+}
+
+.transcript-viewport::-webkit-scrollbar-thumb {
+  background: hsl(var(--c-stroke));
+  border-radius: 2px;
+}
+
+/* ─── Project brief — word-by-word streaming reveal ─── */
+.brief-stream {
+  font-size: 0.9375rem;
+  line-height: 1.78;
+  letter-spacing: -0.003em;
+  color: hsla(var(--c-text), 0.82);
+  text-wrap: pretty;
+}
+
+.brief-word {
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.55s ease, filter 0.55s ease;
+  will-change: opacity, filter;
+}
+
+.brief-word.is-visible {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.brief-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  vertical-align: -0.16em;
+  margin: 0 1px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #89AACC 0%, #4E85BF 100%);
+  box-shadow: 0 0 8px rgba(137, 170, 204, 0.6);
+  animation: brief-blink 1.05s steps(1, end) infinite;
+}
+
+@keyframes brief-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-word { opacity: 1; filter: none; transition: none; }
+  .brief-cursor { display: none; }
+}
+
+
+
+/* ─── Experience — scroll-drawn timeline nodes ─── */
+.timeline-spine {
+  width: 2px;
+  background: hsl(var(--c-stroke));
+  transform-origin: top center;
+}
+
+.timeline-spine-fill {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #89AACC 0%, #4E85BF 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.timeline-node {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  transform: rotate(45deg) scale(0.7);
+  background: hsl(var(--c-stroke));
+  border: 1.5px solid hsl(var(--c-stroke));
+  transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+.timeline-node.is-lit {
+  background: linear-gradient(135deg, #89AACC 0%, #4E85BF 100%);
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(137, 170, 204, 0.55), 0 0 4px rgba(137, 170, 204, 0.8);
+  transform: rotate(45deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-node { transform: rotate(45deg) scale(1); }
+}
+
+/* ─── Hero Custom Buttons ─── */
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 14px 32px !important;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background-color: hsl(var(--c-text));
+  color: hsl(var(--c-bg));
+  transition: all 0.3s ease;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-btn-solid:hover {
+  transform: scale(1.05);
+}
+
+.hero-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 14px 32px !important;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background-color: transparent;
+  border: 1px solid hsla(var(--c-text), 0.2);
+  color: hsl(var(--c-text));
+  transition: all 0.3s ease;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-btn-outline:hover {
+  background-color: hsla(var(--c-bg), 0.8);
+  border-color: transparent;
+  transform: scale(1.05);
+}
+
+/* ─── Navbar Styles ─── */
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: hsl(var(--c-surface));
+  padding: 8px;
+  gap: 2px;
+}
+
+.nav-pill.scrolled {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+  font-size: 0.75rem;
+  border-radius: 9999px;
+  padding: 6px 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: hsl(var(--c-muted));
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: hsl(var(--c-text));
+  background-color: hsla(var(--c-stroke), 0.5);
+}
+
+.nav-link.active {
+  color: hsl(var(--c-text));
+  background-color: hsla(var(--c-stroke), 0.5);
+}
+
+@media (min-width: 640px) {
+  .nav-link {
+    font-size: 0.875rem;
+    padding: 8px 16px;
+  }
+}
+
+.nav-divider {
+  width: 1px;
+  height: 20px;
+  background-color: hsl(var(--c-stroke));
+  margin: 0 4px;
+}
+
+.say-hi-btn {
+  position: relative;
+  border-radius: 9999px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.say-hi-btn .gradient-bg {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.say-hi-btn:hover .gradient-bg {
+  opacity: 1;
+}
+
+.say-hi-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: hsl(var(--c-surface));
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .say-hi-inner {
+    font-size: 0.875rem;
+    padding: 8px 16px;
+  }
+}
+
+.say-hi-inner .label {
+  color: hsl(var(--c-text));
+}
+
+.say-hi-inner .arrow {
+  color: hsl(var(--c-muted));
+  transition: color 0.2s ease;
+}
+
+.say-hi-btn:hover .say-hi-inner .arrow {
+  color: hsl(var(--c-text));
+}
+
+/* ─── Guaranteed Strict Container Layout ─── */
+.container-layout {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+@media (min-width: 640px) {
+  .container-layout {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-layout {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-layout {
+    /* 100px padding on left to fully clear the SocialRail */
+    padding-left: 100px;
+    padding-right: 64px;
+  }
+}
+
